@@ -1,6 +1,6 @@
 # Dutch Interactive Course
 
-A mobile-first learning platform for practical Dutch in Flanders, Belgium.
+A mobile-first learning platform for practical Dutch in Flanders, Belgium, with French and English support languages.
 
 Initial scope: a structured learner path for Flemish NT2 beginner learning, focused on 1.1 / Breakthrough and 1.2 / Waystage.
 
@@ -24,6 +24,13 @@ Open http://localhost:3000.
 - [Technical Architecture](docs/ARCHITECTURE.md)
 - [Development Roadmap](docs/ROADMAP.md)
 - [Project Status](docs/STATUS.md)
+
+## Language support
+
+- Dutch (Belgian Dutch) is the target learning language.
+- French and English are the learner-facing support/interface languages.
+- Learners can switch between French and English from the header.
+- Lesson content is designed to show Dutch examples alongside support-language explanations and translations.
 
 ## Current implementation
 
