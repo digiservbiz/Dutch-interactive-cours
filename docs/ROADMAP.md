@@ -1,48 +1,46 @@
 # Development Roadmap
 
 ## Milestone 0 — Foundation
-- [x] Confirm repository access and default branch.
-- [x] Create isolated feature branch.
-- [x] Add initial product, curriculum, architecture and roadmap documents.
-- [ ] Inspect existing source files and choose implementation stack.
-- [ ] Add contribution and development instructions.
+- [x] Confirm repository and create feature branch.
+- [x] Add product, curriculum, architecture and roadmap documents.
+- [x] Scaffold Next.js + TypeScript frontend.
+- [x] Add CI workflow.
+- [ ] Verify CI build/lint/typecheck.
 
-## Milestone 1 — Curriculum MVP
-- [ ] Confirm exact learner audience and support languages.
+## Milestone 1 — Multilingual foundation
+- [x] Confirm French and English as support languages.
+- [ ] Add persistent FR/EN language selector.
+- [ ] Translate all navigation, landing page, lesson instructions and feedback.
+- [ ] Add locale-aware content schema for Dutch + French + English.
+- [ ] Add missing-translation validation.
+- [ ] Review French translations for Belgian French and English translations for clarity.
+
+## Milestone 2 — Curriculum MVP
 - [ ] Review official Flemish NT2 training profile.
 - [ ] Obtain review from a qualified NT2 educator.
-- [ ] Draft 1.1 unit and lesson content.
-- [ ] Draft 1.2 unit and lesson content.
-- [ ] Create structured content schema and validation.
-- [ ] Add first complete sample lesson for each level.
+- [ ] Draft 1.1 and 1.2 lessons with parallel French and English support.
+- [ ] Include reading, listening, speaking and writing tasks.
+- [ ] Verify vocabulary, grammar, translations and answer keys.
 
-## Milestone 2 — Learning experience
-- [ ] Course landing page and level selection.
-- [ ] Learner dashboard and unit navigation.
-- [ ] Lesson player and vocabulary cards.
+## Milestone 3 — Learning experience
+- [ ] Course catalogue, lesson player and vocabulary cards.
 - [ ] Multiple-choice, matching, gap-fill and word-order exercises.
-- [ ] Immediate explanations and lesson completion.
+- [ ] Feedback in selected support language.
+- [ ] Local and account-backed progress.
 - [ ] Responsive and accessible UI.
 
-## Milestone 3 — Progress and content operations
-- [ ] Persist learner progress.
-- [ ] Add authentication and secure account management.
-- [ ] Add content draft/review/publish workflow.
-- [ ] Add analytics for learning outcomes and content quality.
-
 ## Milestone 4 — Audio and AI practice
-- [ ] Add licensed/original Flemish audio.
+- [ ] Add licensed/original Belgian Dutch audio.
 - [ ] Add listening exercises and transcripts.
 - [ ] Add guided speaking role-play.
 - [ ] Add optional AI feedback with clear limitations and human review.
 
 ## Milestone 5 — Release readiness
-- [ ] Security and privacy review.
-- [ ] Accessibility review.
-- [ ] Curriculum review and answer-key verification.
+- [ ] Security, privacy and accessibility reviews.
+- [ ] Curriculum and translation review.
 - [ ] Automated test suite and CI green.
-- [ ] Production deployment, monitoring and backup plan.
+- [ ] Production deployment, monitoring and backups.
 
 ## Release gates
 
-Do not call the platform production-ready until critical user flows, content accuracy, privacy, security, backups and accessibility have been tested.
+Do not call the platform production-ready until critical user flows, curriculum and translations, privacy, security, backups and accessibility have been tested.
