@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type Locale = "fr" | "en";
 
@@ -26,7 +26,7 @@ const copy = {
     good: "Bravo ! « Ik heet Sara » est correct.", notQuite: "Pas tout à fait. Utilisez : ik + heet + prénom.",
     footer: "Du néerlandais pratique pour la vie en Flandre.", disclaimer: "Projet éducatif indépendant · Aucun certificat NT2 officiel",
     close: "Fermer", modalIntro: "Dans cette leçon, vous apprenez à saluer quelqu’un et à vous présenter.",
-    understood: "Compris", englishPrompt: "Choose the correct Dutch sentence.",
+    understood: "Compris", exercisePrompt: "Choisissez la phrase correcte en néerlandais.", levelLabel: "NIVEAU", lessonLabel: "LEÇON 1.1 · LEÇON 1", dutchLabel: "Néerlandais", translation: "Bonjour ! Je m’appelle Sara. Comment tu t’appelles ? — Bonjour Sara. Je m’appelle Ali.",
   },
   en: {
     navPath: "Learning path", navPractice: "Practice", navAbout: "About", start: "Start learning",
@@ -49,7 +49,7 @@ const copy = {
     good: "Well done! “Ik heet Sara” is correct.", notQuite: "Not quite. Use: ik + heet + name.",
     footer: "Practical Dutch for everyday life in Flanders.", disclaimer: "Independent learning project · No official NT2 certificate",
     close: "Close", modalIntro: "In this lesson, you will learn to greet someone and introduce yourself.",
-    understood: "Got it", englishPrompt: "Choose the correct Dutch sentence.",
+    understood: "Got it", exercisePrompt: "Choose the correct Dutch sentence.", levelLabel: "LEVEL", lessonLabel: "LEVEL 1.1 · LESSON 1", dutchLabel: "Dutch", translation: "Hello! I am Sara. What is your name? — Hello Sara. My name is Ali.",
   },
 };
 
@@ -76,6 +76,15 @@ const choices = [
 
 export default function Home() {
   const [locale, setLocale] = useState<Locale>("fr");
+  const [localeReady, setLocaleReady] = useState(false);
+  useEffect(() => {
+    const saved = window.localStorage.getItem("dutch-course-support-locale");
+    if (saved === "fr" || saved === "en") setLocale(saved);
+    setLocaleReady(true);
+  }, []);
+  useEffect(() => {
+    if (localeReady) window.localStorage.setItem("dutch-course-support-locale", locale);
+  }, [locale, localeReady]);
   const [level, setLevel] = useState<"1.1" | "1.2">("1.1");
   const [answer, setAnswer] = useState<number | null>(null);
   const [showLesson, setShowLesson] = useState(false);
@@ -135,7 +144,7 @@ export default function Home() {
         </div>
         <div className="unit-grid">{units[level].map((unit) => (
           <article className="unit-card" key={unit.number}>
-            <div className="unit-top"><span className="unit-number">{unit.number}</span><span className="unit-level">NIVEAU {level}</span></div>
+            <div className="unit-top"><span className="unit-number">{unit.number}</span><span className="unit-level">{t.levelLabel} {level}</span></div>
             <h3>{unit.title}</h3><p>{unit[locale]}</p>
             <div className="unit-bottom"><span>{unit.lessons} {t.lessons}</span><button onClick={() => setShowLesson(true)}>{t.startLesson} <span>→</span></button></div>
           </article>
@@ -146,7 +155,7 @@ export default function Home() {
         <div className="practice-copy"><span className="small-label">{t.tryIt}</span><h2>{t.practiceTitle}</h2><p>{t.practiceText}</p></div>
         <div className="quiz-card">
           <div className="quiz-meta"><span>{t.quickExercise}</span><span>{t.oneQuestion}</span></div>
-          <h3>{t.correctSentence}</h3><p className="quiz-hint">{t.englishPrompt}</p>
+          <h3>{t.correctSentence}</h3><p className="quiz-hint">{t.exercisePrompt}</p>
           <div className="answers">{choices.map((choice, index) => <button key={choice.label} className={answer === index ? (choice.correct ? "answer correct" : "answer incorrect") : "answer"} onClick={() => setAnswer(index)}>{choice.label}<span>{answer === index ? (choice.correct ? "✓" : "×") : "○"}</span></button>)}</div>
           {answer !== null && <p className={choices[answer].correct ? "feedback good" : "feedback bad"}>{choices[answer].correct ? t.good : t.notQuite}</p>}
         </div>
@@ -154,7 +163,7 @@ export default function Home() {
 
       <footer id="over"><div className="brand"><span className="brand-mark">NL</span><span>Nederlands <strong>Leren</strong></span></div><p>{t.footer}</p><span className="footer-note">{t.disclaimer}</span></footer>
 
-      {showLesson && <div className="modal-backdrop" role="presentation" onClick={() => setShowLesson(false)}><section className="lesson-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" onClick={(event) => event.stopPropagation()}><button className="modal-close" onClick={() => setShowLesson(false)} aria-label={t.close}>×</button><span className="small-label">NIVEAU 1.1 · LES 1</span><h2 id="modal-title">Hallo! Ik ben Sara.</h2><p>{t.modalIntro}</p><div className="dialogue"><p><strong>Sara:</strong> Hallo! Ik ben Sara. Hoe heet jij?</p><p><strong>Ali:</strong> Hallo Sara. Ik heet Ali.</p></div><p className="translation">Dutch: Hello! I am Sara. What is your name? — Hello Sara. My name is Ali.</p><button className="primary-button modal-action" onClick={() => setShowLesson(false)}>{t.understood} <span>✓</span></button></section></div>}
+      {showLesson && <div className="modal-backdrop" role="presentation" onClick={() => setShowLesson(false)}><section className="lesson-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" onClick={(event) => event.stopPropagation()}><button className="modal-close" onClick={() => setShowLesson(false)} aria-label={t.close}>×</button><span className="small-label">{t.lessonLabel}</span><h2 id="modal-title">Hallo! Ik ben Sara.</h2><p>{t.modalIntro}</p><div className="dialogue"><p><strong>Sara:</strong> Hallo! Ik ben Sara. Hoe heet jij?</p><p><strong>Ali:</strong> Hallo Sara. Ik heet Ali.</p></div><p className="translation"><strong>{t.dutchLabel}:</strong> {t.translation}</p><button className="primary-button modal-action" onClick={() => setShowLesson(false)}>{t.understood} <span>✓</span></button></section></div>}
     </main>
   );
 }
