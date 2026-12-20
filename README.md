@@ -6,6 +6,17 @@ Initial scope: a structured learner path for Flemish NT2 beginner learning, focu
 
 > This project is an independent learning aid. It is not an official CVO/CBE course or an official NT2 certificate provider.
 
+## Getting started
+
+Requirements: Node.js 20+ and npm.
+
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:3000.
+
 ## Project documentation
 
 - [Product Requirements](docs/PRD.md)
@@ -14,9 +25,9 @@ Initial scope: a structured learner path for Flemish NT2 beginner learning, focu
 - [Development Roadmap](docs/ROADMAP.md)
 - [Project Status](docs/STATUS.md)
 
-## Current status
+## Current implementation
 
-Foundation documentation is being established on the feature/project-foundation branch. Application implementation has not started yet.
+The foundation branch contains a Next.js + TypeScript frontend scaffold, a responsive landing page, 1.1/1.2 level switcher, sample lesson modal and sample interactive quiz. Authentication, database, saved progress, full curriculum, audio and AI practice are future milestones.
 
 ## Curriculum references
 
@@ -24,4 +35,4 @@ Foundation documentation is being established on the feature/project-foundation 
 - [Flemish NT2 Richtgraad 1 training listing](https://www.vlaanderen.be/opleidingsdatabank/nederlands-tweede-taal-richtgraad-1)
 - [Flemish NT2 test](https://www.vlaanderen.be/onderwijsprofessionals/organisatie-en-administratie/specifiek-aanbod-en-organisatievormen/nederlands-als-tweede-taal-nt2/de-nt2-test)
 
-See docs/CURRICULUM.md for the important distinction between learner-facing 1.1/1.2 progression and the modular official NT2 pathways.
+See docs/CURRICULUM.md for the distinction between learner-facing 1.1/1.2 progression and modular official NT2 pathways.
