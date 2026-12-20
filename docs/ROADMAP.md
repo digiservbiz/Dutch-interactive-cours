@@ -9,9 +9,9 @@
 
 ## Milestone 1 — Multilingual foundation
 - [x] Confirm French and English as support languages.
-- [ ] Add persistent FR/EN language selector.
-- [ ] Translate all navigation, landing page, lesson instructions and feedback.
-- [ ] Add locale-aware content schema for Dutch + French + English.
+- [x] Add persistent FR/EN language selector using browser local storage.
+- [x] Translate the homepage, navigation, course descriptions, sample lesson intro and quiz feedback; complete remaining lesson translations during content authoring.
+- [x] Define locale-aware Dutch + French + English content contract in docs/CONTENT_SCHEMA.md.
 - [ ] Add missing-translation validation.
 - [ ] Review French translations for Belgian French and English translations for clarity.
 
