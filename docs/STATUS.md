@@ -21,6 +21,9 @@ Pull request: #1 (draft; not merged)
 - Added FR/EN language switcher and translated homepage, navigation, course descriptions, sample lesson introduction and quiz feedback.
 - Persisted selected support language in browser local storage.
 - Added multilingual content contract in docs/CONTENT_SCHEMA.md, including content example, gradual support stages and editorial validation rules.
+- Built the first reusable, content-driven 1.1 lesson player in components/lesson-player.tsx and connected it to the homepage.
+- Added a complete starter lesson on greetings and introductions: eight vocabulary items, a grammar explanation, a four-turn dialogue and five interactive exercises (choice, phrase matching, word order, gap fill and translation).
+- Added French/English learner instructions, explanations, hints, feedback and a learner-controlled support toggle.
 - Updated PRD, architecture, roadmap and README for the bilingual product direction.
 
 ## Current implementation status
@@ -35,4 +38,4 @@ Flemish adult NT2 Richtgraad 1 is modular. Official module names include Breakth
 
 ## Next development milestone
 
-Build the first complete 1.1 lesson as a reusable content-driven lesson player: Dutch target content, reviewed French and English support, vocabulary, grammar, dialogue, exercise types, hints and feedback. Then validate the content with a qualified NT2 educator.
+Review and test the lesson player end-to-end, add automated tests for exercise evaluation and lesson navigation, then expand the lesson content and validate Dutch/French/English wording with a qualified NT2 educator.
