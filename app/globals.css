@@ -120,3 +120,5 @@ footer p{font-size:11px;color:var(--muted);margin:0}footer .footer-note{margin-l
 .exercise-controls{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:20px}
 .exercise-controls .primary-button:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:520px){.lesson-player{padding:25px 20px;max-height:92vh}.vocab-grid{grid-template-columns:1fr}.vocab-item{padding:9px 11px}.support-toggle{align-items:flex-start;flex-direction:column;gap:3px}.lesson-player h2{font-size:25px}}
+
+.matching-pairs{display:grid;gap:7px;margin:14px 0}.matching-pairs span{background:#f1f5f0;border-radius:8px;padding:10px 12px;font-size:12px;color:#365542}
