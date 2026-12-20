@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import LessonPlayer from "@/components/lesson-player";
 
 type Locale = "fr" | "en";
 
@@ -163,7 +164,8 @@ export default function Home() {
 
       <footer id="over"><div className="brand"><span className="brand-mark">NL</span><span>Nederlands <strong>Leren</strong></span></div><p>{t.footer}</p><span className="footer-note">{t.disclaimer}</span></footer>
 
-      {showLesson && <div className="modal-backdrop" role="presentation" onClick={() => setShowLesson(false)}><section className="lesson-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" onClick={(event) => event.stopPropagation()}><button className="modal-close" onClick={() => setShowLesson(false)} aria-label={t.close}>×</button><span className="small-label">{t.lessonLabel}</span><h2 id="modal-title">Hallo! Ik ben Sara.</h2><p>{t.modalIntro}</p><div className="dialogue"><p><strong>Sara:</strong> Hallo! Ik ben Sara. Hoe heet jij?</p><p><strong>Ali:</strong> Hallo Sara. Ik heet Ali.</p></div><p className="translation"><strong>{t.dutchLabel}:</strong> {t.translation}</p><button className="primary-button modal-action" onClick={() => setShowLesson(false)}>{t.understood} <span>✓</span></button></section></div>}
+      {showLesson && <LessonPlayer locale={locale} onClose={() => setShowLesson(false)} />}
+
     </main>
   );
 }
