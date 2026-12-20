@@ -1,9 +1,10 @@
 # Project Status
 
-Last updated: 2026-12-21  
-Repository: digiservbiz/Dutch-interactive-cours  
-Working branch: feature/project-foundation  
-Pull request: #1 (draft; not merged)
+Last updated: 2026-12-21
+Repository: digiservbiz/Dutch-interactive-cours
+Working branch: feature/project-foundation
+Pull request: #1 (draft; open; not merged)
+Latest implementation commit before this documentation update: f9976cd141a012ce46e1880015b815775c80aebe
 
 ## Product decisions confirmed
 
@@ -11,26 +12,36 @@ Pull request: #1 (draft; not merged)
 - Target language: Dutch as used in Belgium (nl-BE).
 - Support/interface languages: French (fr-BE) and English (en).
 - Learning approach: gradual immersion. Start with clear translations and explanations, then progressively reduce support while keeping optional help available.
+- Product status: independent learning aid, not an official CVO/CBE course or certificate provider.
 
 ## Completed
 
 - Added product requirements, curriculum blueprint, architecture proposal and roadmap.
-- Scaffolded Next.js + React + TypeScript frontend.
-- Added responsive homepage, 1.1/1.2 level switcher, sample lesson modal and interactive quiz.
-- Added GitHub Actions CI workflow for lint, type-check and production build.
+- Scaffolded Next.js 15 + React 19 + TypeScript frontend.
+- Added responsive homepage and learner-facing 1.1/1.2 selector.
+- Added GitHub Actions CI workflow for npm install, lint, type-check and production build.
 - Added FR/EN language switcher and translated homepage, navigation, course descriptions, sample lesson introduction and quiz feedback.
 - Persisted selected support language in browser local storage.
 - Added multilingual content contract in docs/CONTENT_SCHEMA.md, including content example, gradual support stages and editorial validation rules.
-- Built the first reusable, content-driven 1.1 lesson player in components/lesson-player.tsx and connected it to the homepage.
-- Added a complete starter lesson on greetings and introductions: eight vocabulary items, a grammar explanation, a four-turn dialogue and five interactive exercises (choice, phrase matching, word order, gap fill and translation).
+- Built components/lesson-player.tsx and connected it to the homepage.
+- Added first 1.1 starter lesson, “Hallo! Ik ben Sara.”: eight vocabulary entries, a grammar explanation, a four-turn dialogue and five exercises (multiple choice, phrase matching, word-order selection, gap fill and translation).
 - Added French/English learner instructions, explanations, hints, feedback and a learner-controlled support toggle.
-- Updated PRD, architecture, roadmap and README for the bilingual product direction.
+- Added docs/HANDOFF.md with repository context, implementation summary, local setup, validation state, limitations, next actions and instructions for another developer or AI agent.
+- Updated PR #1 description to include the first interactive lesson.
 
 ## Current implementation status
 
-This is an early frontend foundation, not a complete learning platform. The support-language preference persists in the browser, but is not yet synchronised to a user account. The sample lesson and quiz are demonstrations, not a full reviewed curriculum. The 1.1 and 1.2 course catalogue still needs complete lessons and exercises.
+The first interactive lesson is implemented, but the platform is not yet a complete learning product and this milestone is not technically validated.
 
-Authentication, database, account-backed progress, audio, admin authoring and AI speaking practice are not implemented. Build, lint and type-check have not yet been executed locally; CI is configured to run them.
+- No successful local lint, type-check or production build has been confirmed.
+- The CI workflow is configured, but no workflow run was returned for the latest implementation commit when checked.
+- The lesson flow has not yet been confirmed by an end-to-end browser test.
+- There is no dedicated automated exercise/navigation test suite.
+- Lesson content is currently embedded in the lesson-player component; extraction into typed, validated content files is a next step.
+- The matching exercise is currently a simple all-correct check, and word order is implemented as answer selection rather than a full reorder interaction.
+- The lesson score is session-only. Authentication, database and account-backed learner progress are not implemented.
+- Audio, listening playback, admin authoring and AI speaking practice are not implemented.
+- The full 1.1 and 1.2 curriculum and educator review remain outstanding.
 
 ## Curriculum accuracy note
 
@@ -38,4 +49,11 @@ Flemish adult NT2 Richtgraad 1 is modular. Official module names include Breakth
 
 ## Next development milestone
 
-Review and test the lesson player end-to-end, add automated tests for exercise evaluation and lesson navigation, then expand the lesson content and validate Dutch/French/English wording with a qualified NT2 educator.
+1. Run npm install, npm run lint, npm run typecheck and npm run build; fix all failures.
+2. Add automated tests for exercise evaluation, hints/feedback and lesson navigation.
+3. Manually verify the full lesson on desktop and mobile, including accessibility and locale switching.
+4. Extract lesson content into typed data modules and add missing-translation validation.
+5. Review Dutch, French and English wording with a qualified NT2 educator.
+6. Expand the 1.1 curriculum only after the lesson engine is stable.
+
+See docs/HANDOFF.md for the full handoff, known limitations, validation gates and instructions for the next developer or AI agent.
