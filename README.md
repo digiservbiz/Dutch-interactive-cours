@@ -24,6 +24,7 @@ Open http://localhost:3000.
 - [Technical Architecture](docs/ARCHITECTURE.md)
 - [Development Roadmap](docs/ROADMAP.md)
 - [Project Status](docs/STATUS.md)
+- [Developer / AI Agent Handoff](docs/HANDOFF.md)
 
 ## Language support
 
@@ -34,7 +35,9 @@ Open http://localhost:3000.
 
 ## Current implementation
 
-The foundation branch contains a Next.js + TypeScript frontend scaffold, a responsive landing page, 1.1/1.2 level switcher, sample lesson modal and sample interactive quiz. Authentication, database, saved progress, full curriculum, audio and AI practice are future milestones.
+The foundation branch contains a Next.js + TypeScript frontend scaffold, a responsive landing page, 1.1/1.2 level switcher and a first bilingual interactive 1.1 lesson covering greetings and introductions. The lesson includes vocabulary, grammar, dialogue and five exercise formats with French/English support. This is an early implementation: automated validation and educator review are still pending. Authentication, database, saved progress, full curriculum, audio and AI practice are future milestones.
+
+For the exact implementation state, known limitations, validation status and next steps, read [docs/STATUS.md](docs/STATUS.md) and [docs/HANDOFF.md](docs/HANDOFF.md).
 
 ## Curriculum references
 
