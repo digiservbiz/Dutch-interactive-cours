@@ -6,7 +6,15 @@ Initial scope: a structured learner path for Flemish NT2 beginner learning, focu
 
 > This project is an independent learning aid. It is not an official CVO/CBE course or an official NT2 certificate provider.
 
-## Getting started
+## Online preview
+
+The GitHub Pages preview is deployed from the separate `pages-preview` branch so the existing CI workflow on the development branch is not triggered by preview deployment.
+
+Expected URL: https://digiservbiz.github.io/Dutch-interactive-cours/
+
+The preview is a static export. It is intended for MVP feedback, not production use. GitHub Pages sites are publicly accessible when enabled, even if the source repository is private.
+
+## Getting started locally
 
 Requirements: Node.js 20+ and npm.
 
