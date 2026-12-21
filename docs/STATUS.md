@@ -20,7 +20,10 @@ Pull request: #1 (draft; open; not merged)
 - Five exercise formats: multiple choice, pair matching, word ordering, gap fill and translation.
 - Pair matching now requires individual selections; word ordering uses accessible up/down controls.
 - Incorrect answers cannot advance; changing an answer resets feedback. Hints and bilingual explanations remain available.
-- Escape closes the lesson dialog; feedback uses a live status region; controls have visible keyboard focus.
+- Lesson dialog now moves focus inside on open, traps Tab navigation within the dialog, closes on Escape and restores focus on close.
+- Matching validation rejects incomplete selections and unexpected extra keys.
+- Homepage lesson preview now matches the first lesson topic: greetings and introductions.
+- Feedback uses a live status region; controls have visible keyboard focus.
 - Updated handoff and status documentation.
 
 ## Validation and release state
@@ -32,7 +35,8 @@ Pull request: #1 (draft; open; not merged)
 
 ## Remaining work
 1. Run npm install, npm run lint, npm run typecheck and npm run build locally; fix all failures.
-2. Add automated tests for exercise evaluation, content completeness and navigation.
-3. Verify keyboard and screen-reader behavior, mobile layouts and locale switching in a browser.
-4. Review Dutch, French and English wording with an NT2 educator.
-5. Expand the full 1.1 and 1.2 curriculum only after review.
+2. Add automated tests for all five exercise formats, including incomplete and extra-key matching answers.
+3. Add automated tests for exercise evaluation, content completeness and navigation.
+4. Verify keyboard and screen-reader behavior, mobile layouts and locale switching in a browser.
+5. Review Dutch, French and English wording with an NT2 educator.
+6. Expand the full 1.1 and 1.2 curriculum only after review.

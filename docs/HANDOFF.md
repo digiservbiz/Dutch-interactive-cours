@@ -17,7 +17,9 @@ Create an independent Belgian Dutch learning aid for French-speaking and English
 - Matching uses per-phrase dropdown selections; ordering uses up/down buttons.
 - Retry gating prevents advancing after a wrong answer; changing the answer clears feedback.
 - Hints, bilingual explanations, score, restart and support toggle.
-- Escape closes the dialog; live feedback and focus-visible styles are present.
+- Dialog focus moves inside on open, Tab is trapped within the dialog, Escape closes it and focus returns to the opener.
+- Matching evaluator checks for exactly the expected set of pairs; extra keys are rejected.
+- Homepage preview copy now matches the actual first lesson topic.
 
 ## Local setup and validation
 Use Node.js 20+ and npm:
@@ -39,9 +41,10 @@ No local validation or browser test was run for the latest milestone. GitHub Act
 
 ## Next steps
 1. Validate local lint, type-check and production build; fix failures.
-2. Add unit tests for each exercise type and lesson navigation.
-3. Browser-test responsive behavior, keyboard operation, dialog semantics and FR/EN switching.
-4. Review all language content with an NT2 educator and verify any official curriculum mapping before claiming alignment.
-5. Add further lessons after quality gates are met.
+2. Add automated exercise tests for all five exercise kinds and edge cases.
+3. Add unit tests for each exercise type and lesson navigation.
+4. Browser-test responsive behavior, keyboard operation, dialog semantics and FR/EN switching.
+5. Review all language content with an NT2 educator and verify any official curriculum mapping before claiming alignment.
+6. Add further lessons after quality gates are met.
 
 Keep PR #1 draft and unmerged until validation and human review are complete.

@@ -25,7 +25,8 @@ export const lesson = {
 export function isExerciseCorrect(exercise:Exercise,answer:string|string[]|Record<string,string>):boolean {
  if(exercise.kind==="matching") {
   if(Array.isArray(answer)||typeof answer!=="object") return false;
-  return exercise.pairs.every(pair=>answer[pair.dutch]===pair.dutch);
+  const keys=Object.keys(answer);
+  return keys.length===exercise.pairs.length && exercise.pairs.every(pair=>answer[pair.dutch]===pair.dutch);
  }
  if(exercise.kind==="ordering") return Array.isArray(answer)&&answer.join(" ")===exercise.correct.join(" ");
  return typeof answer==="string"&&answer===exercise.correct;

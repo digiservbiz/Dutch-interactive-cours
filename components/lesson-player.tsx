@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { isExerciseCorrect, lesson, type Exercise, type Locale } from "../content/lessons/nt2-11-lesson-001";
 
 type Answer = string | string[] | Record<string, string>;
@@ -10,6 +10,9 @@ const copy = {
 export default function LessonPlayer({locale,onClose}:{locale:Locale;onClose:()=>void}) {
   const fr = locale === "fr";
   const t = copy[locale];
+  const dialogRef = useRef<HTMLElement | null>(null);
+  const onCloseRef = useRef(onClose);
+  useEffect(() => { onCloseRef.current = onClose; }, [onClose]);
   const [step,setStep] = useState(0);
   const [answers,setAnswers] = useState<Record<string,Answer>>({});
   const [checked,setChecked] = useState(false);
@@ -20,14 +23,45 @@ export default function LessonPlayer({locale,onClose}:{locale:Locale;onClose:()=
   const correct = !!exercise && answer !== undefined && isExerciseCorrect(exercise,answer);
   const score = useMemo(() => lesson.exercises.filter(x => answers[x.id] !== undefined && isExerciseCorrect(x,answers[x.id])).length,[answers]);
   useEffect(() => {
-    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") onClose(); };
-    window.addEventListener("keydown",onKey);
-    return () => window.removeEventListener("keydown",onKey);
-  },[onClose]);
+    const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const dialog = dialogRef.current;
+    const closeButton = dialog?.querySelector<HTMLElement>(".modal-close");
+    closeButton?.focus();
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onCloseRef.current();
+        return;
+      }
+      if (event.key !== "Tab" || !dialog) return;
+      const focusable = Array.from(dialog.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )).filter(element => element.getClientRects().length > 0);
+      if (focusable.length === 0) {
+        event.preventDefault();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      previouslyFocused?.focus();
+    };
+  }, []);
   const setAnswer = (value: Answer) => { if (!exercise) return; setAnswers(old => ({...old,[exercise.id]:value})); setChecked(false); };
   const labels = lesson.vocabulary;
   return <div className="modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
-    <section className="lesson-modal lesson-player" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <section ref={dialogRef} className="lesson-modal lesson-player" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <button className="modal-close" onClick={onClose} aria-label={t.close}>×</button>
       <div className="lesson-player-head"><span className="small-label">NT2 · 1.1 · LESSON 01</span><span className="lesson-step">{step === 0 ? "1 / 7" : step <= 5 ? (step+1)+" / 7" : "7 / 7"}</span></div>
       <div className="lesson-player-progress"><span style={{width:((step+1)/7*100)+"%"}} /></div>
