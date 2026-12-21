@@ -35,11 +35,6 @@ jobs:
       - name: Build static site
         run: npm run build
 
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-        with:
-          enablement: false
-
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
